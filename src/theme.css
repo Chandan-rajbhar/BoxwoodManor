@@ -1,0 +1,368 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   Boxwood Manor Living — Semantic Theme Variables
+   Themes switch via data-theme on <html>
+   ============================================================================ */
+
+:root,
+[data-theme='boxwood'] {
+  --color-bg: #F5F2EC;
+  --color-surface: #FFFFFF;
+  --color-surface-container: #E6E2D5;
+  --color-hero: #49482C;
+  --color-on-hero: #FFFFFF;
+  --color-primary: #A2A07E;
+  --color-on-primary: #1D1D05;
+  --color-primary-dark: #49482C;
+  --color-on-primary-dark: #FFFFFF;
+  --color-primary-container: #E6E2D5;
+  --color-on-primary-container: #323218;
+  --color-secondary: #D4B0A5;
+  --color-on-secondary: #2B1610;
+  --color-ink: #323232;
+  --color-muted: #5F5E5A;
+  --color-subtle: #848892;
+  --color-border: #E5E2DC;
+  --color-gold: #616042;
+  --color-rose: #B86B5D;
+  --color-slate: #23282D;
+  --color-backdrop: #EAE5DB;
+}
+
+[data-theme='garden-blush'] {
+  --color-bg: #FAF6F3;
+  --color-surface: #FFFFFF;
+  --color-surface-container: #EFE5DF;
+  --color-hero: #5C4038;
+  --color-on-hero: #FFFFFF;
+  --color-primary: #C49689;
+  --color-on-primary: #2B1610;
+  --color-primary-dark: #5C4038;
+  --color-on-primary-dark: #FFFFFF;
+  --color-primary-container: #F2E6E1;
+  --color-on-primary-container: #3A231C;
+  --color-secondary: #A2A07E;
+  --color-on-secondary: #1D1D05;
+  --color-ink: #322C2A;
+  --color-muted: #6A5D58;
+  --color-subtle: #8E827D;
+  --color-border: #E8DDD7;
+  --color-gold: #7A5A4D;
+  --color-rose: #B86B5D;
+  --color-slate: #2B2422;
+  --color-backdrop: #EDE4DF;
+}
+
+[data-theme='heritage-pine'] {
+  --color-bg: #F3F4F0;
+  --color-surface: #FFFFFF;
+  --color-surface-container: #E1E5DC;
+  --color-hero: #2F3E33;
+  --color-on-hero: #FFFFFF;
+  --color-primary: #7E9282;
+  --color-on-primary: #111A13;
+  --color-primary-dark: #2F3E33;
+  --color-on-primary-dark: #FFFFFF;
+  --color-primary-container: #DCE3DC;
+  --color-on-primary-container: #222E25;
+  --color-secondary: #D4B0A5;
+  --color-on-secondary: #2B1610;
+  --color-ink: #272B28;
+  --color-muted: #525B54;
+  --color-subtle: #7B837C;
+  --color-border: #D9DFD6;
+  --color-gold: #4D6152;
+  --color-rose: #B86B5D;
+  --color-slate: #1E2420;
+  --color-backdrop: #E3E7E0;
+}
+
+[data-theme='evening-manor'] {
+  color-scheme: dark;
+  --color-bg: #171A15;
+  --color-surface: #21251E;
+  --color-surface-container: #2B3027;
+  --color-hero: #32372A;
+  --color-on-hero: #F5F2EC;
+  --color-primary: #B5B38E;
+  --color-on-primary: #17180B;
+  --color-primary-dark: #D6D3B0;
+  --color-on-primary-dark: #181A14;
+  --color-primary-container: #2F342A;
+  --color-on-primary-container: #EAE7D8;
+  --color-secondary: #D4B0A5;
+  --color-on-secondary: #2B1610;
+  --color-ink: #F2EFE8;
+  --color-muted: #B6B5AA;
+  --color-subtle: #8B8C82;
+  --color-border: #363C31;
+  --color-gold: #D3CF9F;
+  --color-rose: #DF8E7F;
+  --color-slate: #11130F;
+  --color-backdrop: #11130F;
+}
+
+/* ============================================================================
+   Mobile-First Shell & Invisible Scrollbars
+   ============================================================================ */
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--color-backdrop);
+  color: var(--color-ink);
+  font-family: 'Roboto', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display,
+.font-headline {
+  font-optical-sizing: auto;
+}
+
+/* Global invisible scrollbar enforcement across entire app (phone-like scrolling) */
+*,
+html,
+body,
+#root,
+#app-shell,
+#app-shell *,
+.no-scrollbar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#root::-webkit-scrollbar,
+#app-shell::-webkit-scrollbar,
+#app-shell *::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+#app-shell main,
+.no-scrollbar {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* Mobile / Tablet (< 1025px or coarse pointer) */
+#app-shell {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: var(--app-h, 100%);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  overflow: hidden;
+}
+
+.desktop-stage {
+  height: 100%;
+  width: 100%;
+}
+
+.desktop-topbar {
+  display: none;
+}
+
+.phone-bezel {
+  height: 100%;
+  width: 100%;
+}
+
+.phone-screen-wrap {
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+/* Desktop (@media (min-width: 1025px) and (hover: hover) and (pointer: fine)) */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .desktop-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(162, 160, 126, 0.18), transparent 46%),
+      radial-gradient(circle at 82% 78%, rgba(212, 176, 165, 0.2), transparent 44%),
+      var(--color-backdrop);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .desktop-topbar {
+    display: flex;
+    position: fixed;
+    top: 12px;
+    left: 20px;
+    right: 20px;
+    z-index: 50;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .desktop-topbar > * {
+    pointer-events: auto;
+  }
+
+  .phone-bezel {
+    width: 414px;
+    height: 868px;
+    padding: 12px;
+    border-radius: 48px;
+    background: linear-gradient(145deg, #2b2f34 0%, #16181b 100%);
+    box-shadow:
+      0 28px 65px rgba(29, 29, 5, 0.25),
+      0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+    transform: scale(var(--frame-scale, 0.88));
+    transform-origin: center center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .phone-screen-wrap {
+    width: 390px;
+    height: 844px;
+    border-radius: 38px;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--color-bg);
+  }
+
+  #app-shell {
+    position: absolute;
+    inset: 0;
+    width: 390px;
+    height: 844px;
+    border-radius: 38px;
+    overflow: hidden;
+  }
+}
+
+/* Tablet Grids scoped cleanly without breaking the 390px desktop phone frame */
+.tablet-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.masonry-grid {
+  column-count: 2;
+  column-gap: 12px;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .tablet-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .masonry-grid {
+    column-count: 3;
+    column-gap: 16px;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 12px;
+}
+
+/* Animations */
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 300ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out forwards;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-container) 25%,
+    var(--color-bg) 50%,
+    var(--color-surface-container) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+/* Accessibility: visible keyboard focus rings & reduced motion support */
+#app-shell :focus-visible,
+.desktop-topbar :focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
